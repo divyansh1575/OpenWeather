@@ -12,7 +12,7 @@ A simple Weather App built with HTML, CSS, and vanilla JavaScript that fetches a
   - Weather condition (`Main`)
   - Temperature & Feels Like (°C)
   - Min & Max Temperature (°C)
-  - Pressure
+  - Pressure (hPa)
   - Humidity (%)
 
 ## Tech Stack
@@ -67,7 +67,6 @@ Enter a city name and click **Get Weather**.
 
 - Add styling in `style.css` and link it in `index.html`
 - Add error handling for empty or invalid city names (checking `response.ok`)
-- Update the pressure unit label from `bar` to `hPa` (the unit returned by OpenWeatherMap)
 - Remove the leftover Node-only `process.exit(1)` call in `script.js`
 - Show a loading state while fetching weather data
 - Add URL encoding (`encodeURIComponent`) for city names with spaces

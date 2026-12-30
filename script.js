@@ -47,7 +47,7 @@ const data=await response.json();
         feelsLikeElement.textContent = "Feels like: "+data.main.feels_like+"°C";
         minTemperatureElement.textContent = "Min temperature: "+data.main.temp_min+"°C";
         maxTemperatureElement.textContent = "Max temperature: "+data.main.temp_max+"°C";
-        pressureElement.textContent = "Pressure: "+data.main.pressure+" bar";
+        pressureElement.textContent = "Pressure: "+data.main.pressure+" hPa";
         humidityElement.textContent = "Humidity: "+data.main.humidity+"%";
 
         resultElement.appendChild(headerElement);
