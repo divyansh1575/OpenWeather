@@ -4,7 +4,7 @@ A simple Weather App built with HTML, CSS, and vanilla JavaScript that fetches a
 
 ## Features
 
-- Search current weather by city name
+- Search current weather by city name, including names with spaces or symbols such as `&`
 - Automatically clears previous results when searching a new city
 - Displays detailed weather information:
   - City name
@@ -70,7 +70,6 @@ Enter a city name and click **Get Weather**.
 - Update the pressure unit label from `bar` to `hPa` (the unit returned by OpenWeatherMap)
 - Remove the leftover Node-only `process.exit(1)` call in `script.js`
 - Show a loading state while fetching weather data
-- Add URL encoding (`encodeURIComponent`) for city names with spaces
 
 ## Contributing
 

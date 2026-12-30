@@ -10,18 +10,11 @@ if (!apiKey) {
   process.exit(1);
 }
 
-var city = "Hyderabad";
-var url = "https://api.openweathermap.org/data/2.5/weather?q="+city+"&appid="+apiKey+"&units=metric";
-
-
-
 document.getElementById("getWeather").addEventListener("click", async() => {
-    
-
-city = document.getElementById("city").value; 
-url = "https://api.openweathermap.org/data/2.5/weather?q="+city+"&appid="+apiKey+"&units=metric";
-const response=await fetch(url);
-const data=await response.json();
+    const city = document.getElementById("city").value;
+    const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${apiKey}&units=metric`;
+    const response = await fetch(url);
+    const data = await response.json();
         {
             const resultElement=document.getElementById("result");
             resultElement.textContent = ""; // Clear previous results
