@@ -62,11 +62,11 @@ const apiKey = "Your-API-Key-Here";
 Open `index.html` directly in your web browser (or run it with a local server such as the **Live Server** extension in VS Code).
 
 Enter a city name and click **Get Weather**.
+Blank searches show a prompt without sending a request. If the city is not found, check the spelling. A separate message appears when the weather service or network is unavailable.
 
 ## Planned Improvements
 
 - Add styling in `style.css` and link it in `index.html`
-- Add error handling for empty or invalid city names (checking `response.ok`)
 - Update the pressure unit label from `bar` to `hPa` (the unit returned by OpenWeatherMap)
 - Remove the leftover Node-only `process.exit(1)` call in `script.js`
 - Show a loading state while fetching weather data

@@ -10,23 +10,27 @@ if (!apiKey) {
   process.exit(1);
 }
 
-var city = "Hyderabad";
-var url = "https://api.openweathermap.org/data/2.5/weather?q="+city+"&appid="+apiKey+"&units=metric";
-
-
-
 document.getElementById("getWeather").addEventListener("click", async() => {
-    
+    const resultElement = document.getElementById("result");
+    const city = document.getElementById("city").value.trim();
+    if (!city) {
+        resultElement.textContent = "Please enter a city name.";
+        return;
+    }
 
-city = document.getElementById("city").value; 
-url = "https://api.openweathermap.org/data/2.5/weather?q="+city+"&appid="+apiKey+"&units=metric";
-const response=await fetch(url);
-const data=await response.json();
-        {
-            const resultElement=document.getElementById("result");
-            resultElement.textContent = ""; // Clear previous results
-            const headerElement=document.createElement("h2");
-            headerElement.textContent = "Weather Details";
+    const url = "https://api.openweathermap.org/data/2.5/weather?q="+city+"&appid="+apiKey+"&units=metric";
+    try {
+        const response = await fetch(url);
+        if (!response.ok) {
+            resultElement.textContent = response.status === 404
+                ? "City not found. Check the spelling and try again."
+                : "Weather unavailable. Please try again later.";
+            return;
+        }
+        const data = await response.json();
+        resultElement.textContent = ""; // Clear previous results
+        const headerElement=document.createElement("h2");
+        headerElement.textContent = "Weather Details";
             
         const cityElement=document.createElement("p");
         const longitudeElement=document.createElement("p");
@@ -61,11 +65,7 @@ const data=await response.json();
         resultElement.appendChild(maxTemperatureElement);
         resultElement.appendChild(pressureElement);
         resultElement.appendChild(humidityElement);
-        }
-
-
-
-
+    } catch {
+        resultElement.textContent = "Could not load weather. Check your connection and try again.";
+    }
 });
-
-
